@@ -18,7 +18,7 @@ jobs:
       contents: read
     steps:
       - name: Setup oras
-        uses: oras-project/setup-oras@7aff136a5b31f6b428146636175a06ebb0dadac8
+        uses: oras-project/setup-oras@53c8f6ce33f41b4a988ff3196074b13381848896
 
       - name: Get current date
         id: date

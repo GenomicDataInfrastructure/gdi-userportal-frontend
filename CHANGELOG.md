@@ -12,6 +12,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [v1.7.7] - 2026-07-06
+## [v1.7.24] - 2026-12-03
+
+### Added
+- feat: allow re-requesting access to datasets already granted (#1304) by @Habib-Ahmad in 93a92563
+
+
+### Changed
+- chore: automate accessibility, linting and formatting checks (#1303) by @aslam-mohammed-vp in 44ff0bd9
+
+
 ## [v1.7.22] - 2026-10-24
 
 ### Changed

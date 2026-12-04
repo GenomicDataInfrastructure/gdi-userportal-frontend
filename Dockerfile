@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # LNDS rhel-nodejs (ubi9-minimal + Node.js 24.22.1, CVE-2026-111497), as in #1259, pinned by digest.
 # linux/amd64 only. Bump the digest when the :24 tag is rebuilt.
-FROM registry.lnds.lu/library/rhel-nodejs:24@sha256:b6e35cbd6359274641a7bc1ad19c02776fbf231efe762fa2c2ae0cd676eebcb3 AS base
+FROM registry.lnds.lu/library/rhel-nodejs:24@sha256:53db1786cf20095c8dd106c63bf87a1381096163ac533da316446c609f243a3e AS base
 USER 0
 RUN microdnf update -y && microdnf clean all
 USER 1001

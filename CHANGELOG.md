@@ -12,6 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [v1.7.7] - 2026-07-06
+## [v1.7.26] - 2026-12-07
+
+### Security
+- add CVE-2026-140229 to vulnerabilities by @Alessandro in d8e3421a
+
+
 ## [v1.7.22] - 2026-10-24
 
 ### Changed

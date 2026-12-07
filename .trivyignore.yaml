@@ -3,6 +3,15 @@
 # SPDX-License-Identifier: Apache-2.0
 
 vulnerabilities:
+  - id: CVE-2026-140229
+    paths:
+      - "usr/local/nvm/versions/node/*/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2026-12-17
+    statement: >-
+      tar 7.5.22 bundled in the base image's npm (rhel-nodejs:24), not an app
+      dependency. The app does not run npm at runtime. Scoped to npm's internal
+      path and expires automatically. Remove once the base image ships npm with
+      tar >= 8.0.0 and the digest is bumped.
   - id: CVE-2026-140230
     paths:
       - "usr/local/nvm/versions/node/*/lib/node_modules/npm/node_modules/tar/package.json"

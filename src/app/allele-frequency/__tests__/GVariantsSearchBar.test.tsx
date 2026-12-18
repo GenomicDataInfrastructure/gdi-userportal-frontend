@@ -101,4 +101,19 @@ describe("GVariantsSearchBar variant examples", () => {
       "8-18499299-T-C"
     );
   });
+
+  it("clears the variant when the reference genome changes", async () => {
+    await selectRefGenome("GRCh38");
+    const button = Array.from(container.querySelectorAll("button")).find(
+      (b) => b.textContent === "8-18499299-T-C"
+    )!;
+    await act(async () => button.click());
+
+    await selectRefGenome("GRCh37");
+
+    expect(container.querySelector<HTMLInputElement>("#variant")!.value).toBe(
+      ""
+    );
+    expect(container.querySelector("#sex")).toBeNull();
+  });
 });

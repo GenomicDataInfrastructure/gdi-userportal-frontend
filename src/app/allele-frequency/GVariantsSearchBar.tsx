@@ -163,15 +163,18 @@ export default function GVariantsSearchBar({
   const updateData = (field: keyof SearchInputData, value: string) => {
     setSearchFilterInput((prev) => {
       const updatedState = { ...prev, [field]: value };
-      const normalizedVariant = updatedState.variant.trim();
-      const variantIsAllKeyword = isAllVariantKeyword(normalizedVariant);
 
-      if (field === "refGenome" && !value) {
+      if (field === "refGenome" && value !== prev.refGenome) {
         updatedState.variant = "";
         updatedState.sex = "All";
         updatedState.countryOfBirth = "All";
-        updatedState.datasetType = "All";
+        if (!value) {
+          updatedState.datasetType = "All";
+        }
       }
+
+      const normalizedVariant = updatedState.variant.trim();
+      const variantIsAllKeyword = isAllVariantKeyword(normalizedVariant);
 
       if (field === "variant" && (!normalizedVariant || variantIsAllKeyword)) {
         updatedState.sex = "All";

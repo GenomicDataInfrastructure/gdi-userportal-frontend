@@ -52,7 +52,8 @@ function DatasetsPageBody({
     !isLoading &&
     !errorCode &&
     datasetCount === 0 &&
-    activeFilters.length === 0;
+    activeFilters.length === 0 &&
+    !searchParams.q;
 
   if (isEmptyCatalogue) {
     return <EmptyCatalogueMessage namespace="datasets" />;

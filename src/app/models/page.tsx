@@ -64,7 +64,8 @@ function AiModelsPageBody({
     !isLoading &&
     !errorCode &&
     aiModelCount === 0 &&
-    activeFilters.length === 0;
+    activeFilters.length === 0 &&
+    !searchParams.q;
 
   if (isEmptyCatalogue) {
     return <EmptyCatalogueMessage namespace="aiModels" />;

@@ -281,6 +281,14 @@
     "en": "See datasets",
     "fr": "Voir les jeux de données"
   },
+  "valueList.aiModelCount": {
+    "en": "{count, plural, one {# AI model} other {# AI models}}",
+    "fr": "{count, plural, one {# modèle d'IA} other {# modèles d'IA}}"
+  },
+  "valueList.seeAiModels": {
+    "en": "See AI models",
+    "fr": "Voir les modèles d'IA"
+  },
   "error.genericHeading": {
     "en": "Something Went Wrong",
     "fr": "Une erreur est survenue"
@@ -317,6 +325,14 @@
     "en": "No datasets found matching your criteria. Try adjusting your search or filters.",
     "fr": "Aucun jeu de données ne correspond à vos critères. Essayez d'ajuster votre recherche ou vos filtres."
   },
+  "datasets.emptyCatalogueTitle": {
+    "en": "No datasets available yet",
+    "fr": "Aucun jeu de données disponible pour le moment"
+  },
+  "datasets.emptyCatalogueBody": {
+    "en": "We're working on expanding this catalogue—check back soon.",
+    "fr": "Nous travaillons à l'élargissement de ce catalogue, revenez bientôt."
+  },
   "aiModels.results": {
     "en": "{count, plural, =0 {No AI models found} one {# AI model found} other {# AI models found}}",
     "fr": "{count, plural, =0 {Aucun modèle d'IA trouvé} one {# modèle d'IA trouvé} other {# modèles d'IA trouvés}}"
@@ -324,6 +340,14 @@
   "aiModels.noResults": {
     "en": "No AI models found matching your criteria.",
     "fr": "Aucun modèle d'IA ne correspond à vos critères."
+  },
+  "aiModels.emptyCatalogueTitle": {
+    "en": "No AI models available yet",
+    "fr": "Aucun modèle d'IA disponible pour le moment"
+  },
+  "aiModels.emptyCatalogueBody": {
+    "en": "We're working on expanding this catalogue—check back soon.",
+    "fr": "Nous travaillons à l'élargissement de ce catalogue, revenez bientôt."
   },
   "aiModels.contacts": {
     "en": "Contacts",

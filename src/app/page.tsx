@@ -162,7 +162,7 @@ const HomePage = ({ searchParams }: HomePageProps) => {
           title={t("home.themesSectionTitle")}
         />
       )}
-      <div className="mb-20 relative text-left flex items-center py-8">
+      <div className="mb-8 relative text-left flex items-center py-8">
         <div
           className="w-screen absolute inset-0 bg-cover bg-center"
           style={{
@@ -194,13 +194,15 @@ const HomePage = ({ searchParams }: HomePageProps) => {
         </div>
       </div>
 
-      <div className="text-left flex items-center">
-        <div className="relative z-10 w-full my-8">
-          <h3 className="mb-4 text-2xl">{t("home.recentDatasets")}</h3>
-          <RecentDatasets datasets={datasets} />
+      {datasets.length > 0 && (
+        <div className="text-left flex items-center">
+          <div className="relative z-10 w-full my-8">
+            <h3 className="mb-4 text-2xl">{t("home.recentDatasets")}</h3>
+            <RecentDatasets datasets={datasets} />
+          </div>
         </div>
-      </div>
-      {contentConfig.enableAiModel && supportsAiModels && (
+      )}
+      {contentConfig.enableAiModel && supportsAiModels && aiModels.length > 0 && (
         <div className="text-left flex items-center">
           <div className="relative z-10 w-full my-8">
             <h3 className="mb-4 text-2xl">{t("home.recentAiModels")}</h3>

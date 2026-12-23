@@ -7,6 +7,7 @@
 import ContactUsModal from "@/components/ContactUsModal";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import {
   faGithub,
   faLinkedin,
@@ -22,11 +23,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import contentConfig from "@/config/contentConfig";
-import { useAiModelSupport } from "@/providers/AiModelSupportProvider";
 
 function Footer() {
   const t = useTranslations();
-  const supportsAiModels = useAiModelSupport();
 
   return (
     <>
@@ -150,7 +149,7 @@ function Footer() {
                 {t("nav.themes")}
               </Link>
             )}
-            {contentConfig.enableAiModel && supportsAiModels && (
+            {contentConfig.enableAiModel && (
               <Link className="hover:text-info" href="/models">
                 {t("nav.aiModels")}
               </Link>
@@ -254,7 +253,7 @@ function Footer() {
                 {contentConfig.email}
               </a>
             )}
-            {contentConfig.multilingualEnabled && (
+            {routing.locales.length > 1 && (
               <div className="mt-2 max-w-[180px]">
                 <LocaleSwitcher />
               </div>

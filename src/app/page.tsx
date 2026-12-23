@@ -202,14 +202,16 @@ const HomePage = ({ searchParams }: HomePageProps) => {
           </div>
         </div>
       )}
-      {contentConfig.enableAiModel && supportsAiModels && aiModels.length > 0 && (
-        <div className="text-left flex items-center">
-          <div className="relative z-10 w-full my-8">
-            <h3 className="mb-4 text-2xl">{t("home.recentAiModels")}</h3>
-            <RecentAiModels aiModels={aiModels} />
+      {contentConfig.enableAiModel &&
+        supportsAiModels &&
+        aiModels.length > 0 && (
+          <div className="text-left flex items-center">
+            <div className="relative z-10 w-full my-8">
+              <h3 className="mb-4 text-2xl">{t("home.recentAiModels")}</h3>
+              <RecentAiModels aiModels={aiModels} />
+            </div>
           </div>
-        </div>
-      )}
+        )}
     </PageContainer>
   );
 };

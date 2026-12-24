@@ -162,7 +162,7 @@ const HomePage = ({ searchParams }: HomePageProps) => {
           title={t("home.themesSectionTitle")}
         />
       )}
-      <div className="mb-8 relative text-left flex items-center py-8">
+      <div className="mb-20 relative text-left flex items-center py-8">
         <div
           className="w-screen absolute inset-0 bg-cover bg-center"
           style={{

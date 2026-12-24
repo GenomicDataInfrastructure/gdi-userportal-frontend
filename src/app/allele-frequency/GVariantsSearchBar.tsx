@@ -11,6 +11,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useState } from "react";
 import Tooltip from "@/components/Tooltip";
 import { useTranslations } from "next-intl";
+import { getVariantExamples } from "./variantExamples";
 
 type FormFieldProps = {
   fieldKey: string;
@@ -162,15 +163,18 @@ export default function GVariantsSearchBar({
   const updateData = (field: keyof SearchInputData, value: string) => {
     setSearchFilterInput((prev) => {
       const updatedState = { ...prev, [field]: value };
-      const normalizedVariant = updatedState.variant.trim();
-      const variantIsAllKeyword = isAllVariantKeyword(normalizedVariant);
 
-      if (field === "refGenome" && !value) {
+      if (field === "refGenome" && value !== prev.refGenome) {
         updatedState.variant = "";
         updatedState.sex = "All";
         updatedState.countryOfBirth = "All";
-        updatedState.datasetType = "All";
+        if (!value) {
+          updatedState.datasetType = "All";
+        }
       }
+
+      const normalizedVariant = updatedState.variant.trim();
+      const variantIsAllKeyword = isAllVariantKeyword(normalizedVariant);
 
       if (field === "variant" && (!normalizedVariant || variantIsAllKeyword)) {
         updatedState.sex = "All";
@@ -201,6 +205,9 @@ export default function GVariantsSearchBar({
     canShowVariant && variantEntered && !variantIsAllKeyword;
   const isSearchComplete = searchFilterInput.refGenome !== "" && variantIsValid;
   const isSearchDisabled = loading || !isSearchComplete;
+  const variantExamples = getVariantExamples(searchFilterInput.refGenome);
+  const exampleVariant = variantExamples[0] ?? "";
+  const examplePosition = exampleVariant.split("-").slice(0, 2).join("-");
 
   const search = () => {
     if (errorMessage || !isSearchComplete) {
@@ -233,8 +240,14 @@ export default function GVariantsSearchBar({
             type="text"
             value={searchFilterInput.variant}
             onChange={(value) => updateData("variant", value)}
-            placeholder={t("variantPlaceholder")}
-            tooltip={t("variantTooltip")}
+            placeholder={t("variantPlaceholder", {
+              position: examplePosition,
+              variant: exampleVariant,
+            })}
+            tooltip={t("variantTooltip", {
+              position: examplePosition,
+              variant: exampleVariant,
+            })}
           />
         )}
 
@@ -292,14 +305,23 @@ export default function GVariantsSearchBar({
         </div>
       </div>
 
-      {canShowVariant && (
-        <div className="text-md flex items-end gap-2 mt-2">
-          <span className="text-black text-md">{t("variantExample")}</span>
-          <Button
-            className="text-info hover:underline p-0 m-0"
-            text="21-9411449-G-T"
-            onClick={() => updateData("variant", "21-9411449-G-T")}
-          />
+      {canShowVariant && variantExamples.length > 0 && (
+        <div
+          role="group"
+          aria-labelledby="variant-examples-label"
+          className="text-md flex flex-wrap items-end gap-x-4 gap-y-1 mt-2"
+        >
+          <span id="variant-examples-label" className="text-black text-md">
+            {t("variantExamples", { refGenome: searchFilterInput.refGenome })}
+          </span>
+          {variantExamples.map((example) => (
+            <Button
+              key={example}
+              className="text-info hover:underline p-0 m-0"
+              text={example}
+              onClick={() => updateData("variant", example)}
+            />
+          ))}
         </div>
       )}
 

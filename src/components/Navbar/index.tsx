@@ -9,7 +9,6 @@ import { getNavItems } from "@/utils/getNavItems";
 import { useTranslations } from "next-intl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useRef, useState } from "react";
-import { useAiModelSupport } from "@/providers/AiModelSupportProvider";
 
 function Navbar() {
   const t = useTranslations();
@@ -19,8 +18,7 @@ function Navbar() {
     typeof window !== "undefined" ? window.scrollY : 0
   );
 
-  const supportsAiModels = useAiModelSupport();
-  const navItems = getNavItems(t, { supportsAiModels });
+  const navItems = getNavItems(t);
 
   useEffect(() => {
     const handleScroll = debounce(() => {

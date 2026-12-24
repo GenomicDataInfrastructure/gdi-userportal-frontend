@@ -137,7 +137,7 @@ for (const state of ["datasets-empty", "datasets-error"]) {
       page
         .getByText(
           state === "datasets-empty"
-            ? /no datasets found/i
+            ? /no datasets available yet/i
             : /Discovery unavailable|something went wrong/i
         )
         .first()

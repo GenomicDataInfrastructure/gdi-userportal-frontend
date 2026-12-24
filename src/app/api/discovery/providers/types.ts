@@ -338,6 +338,10 @@ export interface DiscoveryProvider {
     options: DiscoveryAiModelSearchQuery,
     headers: Record<string, string>
   ) => Promise<DiscoveryAiModelsSearchResponse>;
+  retrieveAiModelFilterValues?: (
+    key: string,
+    headers: Record<string, string>
+  ) => Promise<DiscoveryValueLabel[]>;
   retrieveAiModel?: (id: string) => Promise<DiscoveryRetrievedAiModel>;
   retrieveAiModelInFormat?: (
     id: string,
@@ -345,3 +349,7 @@ export interface DiscoveryProvider {
     headers: Record<string, string>
   ) => Promise<Blob>;
 }
+
+export const providerSupportsAiModels = (
+  provider: DiscoveryProvider
+): boolean => Boolean(provider.searchAiModels && provider.retrieveAiModel);

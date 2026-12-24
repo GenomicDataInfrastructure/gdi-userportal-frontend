@@ -16,7 +16,6 @@ import { NavItem } from "@/types/navigation";
 
 interface GetNavItemsOptions {
   includeAbout?: boolean;
-  supportsAiModels?: boolean;
 }
 
 export function getNavItems(
@@ -53,7 +52,7 @@ export function getNavItems(
     },
   ];
 
-  if (contentConfig.enableAiModel && options.supportsAiModels) {
+  if (contentConfig.enableAiModel) {
     const datasetsIndex = navItems.findIndex(
       (item) => item.href === "/datasets"
     );

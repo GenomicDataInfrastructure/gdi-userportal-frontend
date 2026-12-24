@@ -8,6 +8,7 @@ import DatasetCount from "./DatasetCount";
 import DatasetListContainer from "./DatasetListContainer";
 import FilterList from "./FilterList";
 import NoDatasetMessage from "./NoDatasetMessage";
+import EmptyCatalogueMessage from "@/components/EmptyCatalogueMessage";
 import { useFilters } from "@/providers/filters/FilterProvider";
 import { use } from "react";
 import PageContainer from "@/components/PageContainer";
@@ -38,6 +39,59 @@ function BeaconErrorWrapper() {
   ) : null;
 }
 
+function DatasetsPageBody({
+  searchParams,
+  currentPage,
+}: {
+  searchParams: UrlSearchParams;
+  currentPage: number;
+}) {
+  const { datasetCount, isLoading, errorCode } = useDatasets();
+  const { activeFilters } = useFilters();
+  const isEmptyCatalogue =
+    !isLoading &&
+    !errorCode &&
+    datasetCount === 0 &&
+    activeFilters.length === 0 &&
+    !searchParams.q;
+
+  if (isEmptyCatalogue) {
+    return <EmptyCatalogueMessage namespace="datasets" />;
+  }
+
+  return (
+    <>
+      <div className="col-start-0 col-span-12 flex items-center justify-between xl:col-span-10 xl:col-start-2">
+        <SearchBar searchParams={searchParams} />
+      </div>
+
+      {contentConfig.beaconSearchEnabled && (
+        <div className="mt-4 col-start-0 col-span-12 xl:col-span-10 xl:col-start-2">
+          <BeaconToggle />
+        </div>
+      )}
+
+      <BeaconErrorWrapper />
+      <DatasetCount />
+      <div className="col-start-0 col-span-12 flex flex-col gap-4 sm:block xl:hidden">
+        <div className="my-4 h-fit">
+          <FilterList />
+        </div>
+      </div>
+      <div className="col-start-0 col-span-4 flex flex-col gap-y-6">
+        <div className="col-start-0 col-span-4 mr-6 hidden h-fit xl:block px-6">
+          <FilterList />
+        </div>
+      </div>
+      <div className="col-span-12 xl:col-span-8">
+        <ActiveFilters />
+        <NoDatasetMessage />
+        <DatasetListContainer currentPage={currentPage} />
+      </div>
+    </>
+  );
+}
+
 export default function DatasetsPage({ searchParams }: DatasetsPageProps) {
   const _searchParams = use(searchParams);
   const locale = useLocale();
@@ -59,34 +113,11 @@ export default function DatasetsPage({ searchParams }: DatasetsPageProps) {
     <BeaconAuthorizationProvider isAuthenticated={!!session?.user}>
       <PageContainer searchParams={_searchParams}>
         <div className="grid grid-cols-12">
-          <div className="col-start-0 col-span-12 flex items-center justify-between xl:col-span-10 xl:col-start-2">
-            <SearchBar searchParams={_searchParams} />
-          </div>
-
-          {contentConfig.beaconSearchEnabled && (
-            <div className="mt-4 col-start-0 col-span-12 xl:col-span-10 xl:col-start-2">
-              <BeaconToggle />
-            </div>
-          )}
-
           <DatasetsProvider searchParams={_searchParams}>
-            <BeaconErrorWrapper />
-            <DatasetCount />
-            <div className="col-start-0 col-span-12 flex flex-col gap-4 sm:block xl:hidden">
-              <div className="my-4 h-fit">
-                <FilterList />
-              </div>
-            </div>
-            <div className="col-start-0 col-span-4 flex flex-col gap-y-6">
-              <div className="col-start-0 col-span-4 mr-6 hidden h-fit xl:block px-6">
-                <FilterList />
-              </div>
-            </div>
-            <div className="col-span-12 xl:col-span-8">
-              <ActiveFilters />
-              <NoDatasetMessage />
-              <DatasetListContainer currentPage={currentPage} />
-            </div>
+            <DatasetsPageBody
+              searchParams={_searchParams}
+              currentPage={currentPage}
+            />
           </DatasetsProvider>
         </div>
       </PageContainer>

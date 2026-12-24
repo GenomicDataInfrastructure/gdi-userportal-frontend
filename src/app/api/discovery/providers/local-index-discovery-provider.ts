@@ -206,6 +206,13 @@ export class LocalIndexDiscoveryProvider extends BasePlaceholderDiscoveryProvide
     );
   }
 
+  async retrieveAiModelFilterValues(
+    key: string,
+    _headers: Record<string, string>
+  ): Promise<DiscoveryValueLabel[]> {
+    return this.aiModelStore.retrieveFilterValues(key);
+  }
+
   async searchDatasets(
     options: DiscoveryDatasetSearchQuery,
     headers: Record<string, string>

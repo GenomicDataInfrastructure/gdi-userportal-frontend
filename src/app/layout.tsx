@@ -23,6 +23,7 @@ import contentConfig from "@/config/contentConfig";
 import { FilterProvider } from "@/providers/filters/FilterProvider";
 import { getFlatMessages, getMessages } from "@/i18n/messages";
 import { getDiscoveryProvider } from "@/app/api/discovery/providers/factory";
+import { providerSupportsAiModels } from "@/app/api/discovery/providers/types";
 import { AiModelSupportProvider } from "@/providers/AiModelSupportProvider";
 
 function isValidLocale(locale: string): locale is AppLocale {
@@ -43,9 +44,7 @@ export default async function RootLayout({
   const messages = getMessages(locale);
   const flatMessages = getFlatMessages(locale);
   const provider = getDiscoveryProvider();
-  const supportsAiModels = Boolean(
-    provider.searchAiModels && provider.retrieveAiModel
-  );
+  const supportsAiModels = providerSupportsAiModels(provider);
 
   return (
     <html lang={locale}>
@@ -86,7 +85,7 @@ export default async function RootLayout({
                   />
                 )}
                 <DatasetBasketProvider>
-                  <div className="grid h-screen w-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto]">
+                  <div className="grid h-screen w-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
                     <NotificationsProvider>
                       <div>
                         <Header />

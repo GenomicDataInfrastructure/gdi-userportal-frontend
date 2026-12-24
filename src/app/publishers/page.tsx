@@ -7,11 +7,17 @@ import PageContainer from "@/components/PageContainer";
 import ValueList from "@/components/ValueList";
 import Error from "@/app/error";
 import LoadingContainer from "@/components/LoadingContainer";
-import { retrieveFilterValuesApi } from "../api/discovery";
+import {
+  retrieveAiModelFilterValuesApi,
+  retrieveFilterValuesApi,
+} from "../api/discovery";
 import { ValueLabel } from "@/app/api/discovery/open-api/schemas";
 import { FilterValueType } from "@/app/api/discovery/additional-types";
 import { UrlSearchParams } from "@/app/params";
 import { getTranslations } from "next-intl/server";
+import { getDiscoveryProvider } from "@/app/api/discovery/providers/factory";
+import { providerSupportsAiModels } from "@/app/api/discovery/providers/types";
+import contentConfig from "@/config/contentConfig";
 
 async function getPublishers(): Promise<ValueLabel[]> {
   try {
@@ -19,6 +25,28 @@ async function getPublishers(): Promise<ValueLabel[]> {
   } catch (error) {
     console.error(error);
     throw error;
+  }
+}
+
+async function getPublisherAiModelCounts(): Promise<Map<string, number>> {
+  const provider = getDiscoveryProvider();
+  const supportsAiModels =
+    contentConfig.enableAiModel && providerSupportsAiModels(provider);
+
+  if (!supportsAiModels) {
+    return new Map();
+  }
+
+  try {
+    const aiModelPublishers = await retrieveAiModelFilterValuesApi(
+      FilterValueType.PUBLISHER
+    );
+    return new Map(
+      aiModelPublishers.map((item) => [item.value, item.count ?? 0])
+    );
+  } catch (error) {
+    console.error(error);
+    return new Map();
   }
 }
 
@@ -39,6 +67,8 @@ export default async function PublishersPage({
     console.error(error);
     return <Error statusCode={500} />;
   }
+
+  const aiModelCountsByPublisher = await getPublisherAiModelCounts();
 
   return (
     <PageContainer
@@ -66,6 +96,7 @@ export default async function PublishersPage({
             items={publishers}
             filterKey={FilterValueType.PUBLISHER}
             title={t("title")}
+            aiModelCountsByValue={aiModelCountsByPublisher}
           />
         ) : (
           <p className="text-center text-sm text-info">{t("empty")}</p>

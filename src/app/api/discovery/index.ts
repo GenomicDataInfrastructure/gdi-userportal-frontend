@@ -45,6 +45,20 @@ export const retrieveFilterValuesApi = async (
   )) as ValueLabel[];
 };
 
+export const retrieveAiModelFilterValuesApi = async (
+  key: string
+): Promise<ValueLabel[]> => {
+  if (!discoveryProvider.retrieveAiModelFilterValues) {
+    return [];
+  }
+
+  const headers = await createHeaders();
+  return (await discoveryProvider.retrieveAiModelFilterValues(
+    key,
+    headers
+  )) as ValueLabel[];
+};
+
 export const searchDatasetsApi = async (
   options: DatasetSearchQuery
 ): Promise<DatasetsSearchResponse> => {

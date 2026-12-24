@@ -85,7 +85,7 @@ export default async function RootLayout({
                   />
                 )}
                 <DatasetBasketProvider>
-                  <div className="grid h-screen w-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+                  <div className="grid min-h-screen w-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
                     <NotificationsProvider>
                       <div>
                         <Header />
